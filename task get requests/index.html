@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GET & POST Request Task</title>
+</head>
+<body>
+  <h2>GET request nəticəsi:</h2>
+  <div id="products"></div>
+
+  <h2>POST request göndər:</h2>
+  <form id="productForm">
+    <label>Title: <input type="text" id="title" required></label><br><br>
+    <label>Price: <input type="number" id="price" required></label><br><br>
+    <label>Description: <input type="text" id="description" required></label><br><br>
+    <button type="submit">Göndər</button>
+  </form>
+
+  <h3>POST cavabı:</h3>
+  <pre id="postResponse"></pre>
+
+  <script>
+    // GET request
+    fetch("https://fakestoreapi.com/products/")
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById("products");
+        data.forEach(product => {
+          const p = document.createElement("p");
+          p.textContent = product.title + " - $" + product.price;
+          container.appendChild(p);
+        });
+      });
+
+    // POST request
+    document.getElementById("productForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const product = {
+        title: document.getElementById("title").value,
+        price: document.getElementById("price").value,
+        description: document.getElementById("description").value
+      };
+
+      fetch("https://fakestoreapi.com/products", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(product)
+      })
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("postResponse").textContent = JSON.stringify(data, null, 2);
+        });
+    });
+  </script>
+</body>
+</html>
